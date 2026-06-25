@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church Vision &amp; Mission Builder</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+  body { font-family: 'Inter', sans-serif; }
+  h1,h2,h3,.font-serif { font-family: 'Lora', serif; }
+  .tab-active { border-bottom: 3px solid #7c5c3a; color: #7c5c3a; font-weight: 600; }
+  textarea { resize: vertical; }
+  .checklist-pass { color: #16a34a; }
+  .checklist-fail { color: #9ca3af; }
+</style>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen">
+
+<!-- Header -->
+<header class="bg-stone-800 text-stone-100 shadow-lg">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-serif font-semibold tracking-wide">Church Vision &amp; Mission Builder</h1>
+      <p class="text-stone-400 text-sm mt-0.5">A collaborative tool for church leadership teams</p>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="copyShareLink()" id="share-btn" class="px-4 py-2 bg-stone-600 hover:bg-stone-500 rounded-lg text-sm font-medium transition">Share Link</button>
+    </div>
+  </div>
+</header>
+
+<!-- Phase Navigation -->
+<nav class="bg-white border-b border-stone-200 shadow-sm sticky top-0 z-10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex gap-0">
+      <button onclick="showPhase(1)" id="tab-1" class="tab-btn px-6 py-4 text-sm font-medium text-stone-500 hover:text-stone-700 border-b-3 border-transparent transition tab-active">
+        Phase 1 — Stakeholder Discovery
+      </button>
+      <button onclick="showPhase(2)" id="tab-2" class="tab-btn px-6 py-4 text-sm font-medium text-stone-500 hover:text-stone-700 border-b-3 border-transparent transition">
+        Phase 2 — Statement Synthesizer
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+
+<!-- ===== PHASE 1 ===== -->
+<div id="phase-1" class="phase-section">
+  <div class="mb-8">
+    <h2 class="text-3xl font-serif font-semibold text-stone-800">Stakeholder Discovery</h2>
+    <p class="text-stone-500 mt-2">Gather perspectives from every voice in your church community. All responses auto-save.</p>
+  </div>
+
+  <!-- Sub-tabs -->
+  <div class="flex gap-2 mb-6 flex-wrap">
+    <button onclick="showGroup('senior')" id="gtab-senior" class="gtab px-4 py-2 rounded-full bg-amber-700 text-white text-sm font-medium">Senior Leadership</button>
+    <button onclick="showGroup('ministry')" id="gtab-ministry" class="gtab px-4 py-2 rounded-full bg-stone-200 text-stone-700 text-sm font-medium hover:bg-stone-300">Ministry Leaders</button>
+    <button onclick="showGroup('congregation')" id="gtab-congregation" class="gtab px-4 py-2 rounded-full bg-stone-200 text-stone-700 text-sm font-medium hover:bg-stone-300">Congregation Members</button>
+    <button onclick="showGroup('community')" id="gtab-community" class="gtab px-4 py-2 rounded-full bg-stone-200 text-stone-700 text-sm font-medium hover:bg-stone-300">Community Context</button>
+  </div>
+
+  <!-- Senior Leadership -->
+  <div id="group-senior" class="group-section">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4 border-b border-stone-100 pb-3">Vision Questions</h3>
+        <div class="space-y-5" id="q-senior-vision"></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4 border-b border-stone-100 pb-3">Mission Questions</h3>
+        <div class="space-y-5" id="q-senior-mission"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ministry Leaders -->
+  <div id="group-ministry" class="group-section hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4 border-b border-stone-100 pb-3">Ministry Alignment</h3>
+        <div class="space-y-5" id="q-ministry-align"></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4 border-b border-stone-100 pb-3">Practical Execution</h3>
+        <div class="space-y-5" id="q-ministry-exec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Congregation -->
+  <div id="group-congregation" class="group-section hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4 border-b border-stone-100 pb-3">Values &amp; Hopes</h3>
+        <div class="space-y-5" id="q-cong-values"></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4 border-b border-stone-100 pb-3">Current Service</h3>
+        <div class="space-y-5" id="q-cong-service"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community -->
+  <div id="group-community" class="group-section hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4 border-b border-stone-100 pb-3">Local Needs</h3>
+        <div class="space-y-5" id="q-comm-needs"></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4 border-b border-stone-100 pb-3">Outward Perception</h3>
+        <div class="space-y-5" id="q-comm-perception"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 flex justify-end">
+    <button onclick="showPhase(2)" class="px-6 py-3 bg-amber-700 hover:bg-amber-600 text-white rounded-xl font-medium transition">Continue to Synthesizer &rarr;</button>
+  </div>
+</div>
+
+<!-- ===== PHASE 2 ===== -->
+<div id="phase-2" class="phase-section hidden">
+  <div class="mb-8">
+    <h2 class="text-3xl font-serif font-semibold text-stone-800">Statement Synthesizer</h2>
+    <p class="text-stone-500 mt-2">Review themes from your discovery phase, then craft your Mission and Vision statements.</p>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+    <!-- Left: Themes Summary -->
+    <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+      <h3 class="text-lg font-serif font-semibold text-stone-700 mb-4">Themes Summary</h3>
+      <p class="text-xs text-stone-400 mb-4">Compiled from your Phase 1 responses</p>
+      <div id="themes-summary" class="space-y-4 text-sm text-stone-600 max-h-[600px] overflow-y-auto pr-2"></div>
+    </div>
+
+    <!-- Right: Draft Statements -->
+    <div class="space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <label class="block font-serif font-semibold text-stone-700 mb-1">Draft Your Mission Statement</label>
+        <p class="text-xs text-stone-400 mb-3">What does your church do? For whom? Why? (verb-first, present tense)</p>
+        <textarea id="mission-draft" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-amber-300 focus:border-transparent outline-none" placeholder="We exist to..." oninput="updateChecks()"></textarea>
+        <div class="flex justify-between mt-1">
+          <span class="text-xs text-stone-400">Characters: <span id="mission-count" class="font-medium">0</span></span>
+          <span class="text-xs text-stone-400">Words: <span id="mission-words" class="font-medium">0</span></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+        <label class="block font-serif font-semibold text-stone-700 mb-1">Draft Your Vision Statement</label>
+        <p class="text-xs text-stone-400 mb-3">What future are you working toward? What will be different because of your church?</p>
+        <textarea id="vision-draft" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-amber-300 focus:border-transparent outline-none" placeholder="We envision a community where..." oninput="updateChecks()"></textarea>
+        <div class="flex justify-between mt-1">
+          <span class="text-xs text-stone-400">Characters: <span id="vision-count" class="font-medium">0</span></span>
+          <span class="text-xs text-stone-400">Words: <span id="vision-words" class="font-medium">0</span></span>
+        </div>
+      </div>
+
+      <!-- Clarity Checklist -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6">
+        <h3 class="font-serif font-semibold text-amber-900 mb-4">Clarity Checklist</h3>
+        <ul class="space-y-2 text-sm" id="clarity-checklist">
+          <li id="check-memorable" class="flex items-start gap-2 checklist-fail"><span>&#9675;</span><span>Mission statement is memorable (under 20 words)</span></li>
+          <li id="check-actionable" class="flex items-start gap-2 checklist-fail"><span>&#9675;</span><span>Mission statement is actionable (starts with a verb or "We")</span></li>
+          <li id="check-under30" class="flex items-start gap-2 checklist-fail"><span>&#9675;</span><span>Vision statement is under 30 words</span></li>
+          <li id="check-both" class="flex items-start gap-2 checklist-fail"><span>&#9675;</span><span>Both statements have been drafted</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 flex justify-start">
+    <button onclick="showPhase(1)" class="px-6 py-3 bg-stone-200 hover:bg-stone-300 text-stone-700 rounded-xl font-medium transition">&larr; Back</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ===================== DATA =====================
+const QUESTIONS = {
+  'senior-vision': [
+    "What picture of the future has God placed on your heart for this church?",
+    "In 10 years, what transformation do you hope to see in your congregation?",
+    "What does a 'win' look like for this church — how would you describe success?",
+    "What unique calling or gifting has God placed on this specific community?",
+    "What Scripture most clearly captures the vision God has given you?"
+  ],
+  'senior-mission': [
+    "Who is this church primarily called to reach?",
+    "What is the single most important thing this church should be doing?",
+    "How does this church make disciples in a way that is distinct to your context?",
+    "What would be lost in your community if this church ceased to exist?",
+    "How do you measure whether the church is fulfilling its mission week to week?"
+  ],
+  'ministry-align': [
+    "How does your ministry area directly support the church's overall direction?",
+    "What are the 1-2 things your ministry does better than any other area?",
+    "Where do you see gaps between your ministry's current activity and the church's stated mission?",
+    "What would you cut or change if resources were unlimited?"
+  ],
+  'ministry-exec': [
+    "What are the biggest obstacles your ministry faces in execution right now?",
+    "What resources (people, budget, space) would most immediately improve your ministry?",
+    "How do you currently measure health and fruit in your ministry?",
+    "What partnership with another ministry area would multiply your impact?"
+  ],
+  'cong-values': [
+    "What three words best describe what you love most about this church?",
+    "What is one thing you hope this church never loses or changes?",
+    "What does this church do that you have not experienced anywhere else?",
+    "How has this church helped you grow in your faith this past year?",
+    "What do you wish more people in your neighborhood knew about this church?"
+  ],
+  'cong-service': [
+    "In what areas are you currently serving or volunteering?",
+    "What gifts or skills do you have that you feel are underutilized?",
+    "What is one ministry or initiative you would love to see launched?",
+    "How easy is it to find a place to serve at this church? What could improve it?",
+    "What is one barrier that keeps people in this congregation from serving more?"
+  ],
+  'comm-needs': [
+    "What are the three greatest unmet needs in the neighborhoods surrounding this church?",
+    "What population groups in your area are most underserved by existing churches?",
+    "What social or systemic issues do you see this church uniquely positioned to address?",
+    "What would it look like for this church to be known as a blessing to its city?"
+  ],
+  'comm-perception': [
+    "How do people outside the church generally describe or perceive this congregation?",
+    "What do neighbors or community partners say about this church's presence?",
+    "Where has this church already built strong trust with the surrounding community?",
+    "What one change would most improve how the broader community perceives this church?"
+  ]
+};
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  loadFromURL();
+  buildQuestions();
+  loadAll();
+  renderThemes();
+});
+
+function buildQuestions() {
+  const map = {
+    'q-senior-vision': QUESTIONS['senior-vision'],
+    'q-senior-mission': QUESTIONS['senior-mission'],
+    'q-ministry-align': QUESTIONS['ministry-align'],
+    'q-ministry-exec': QUESTIONS['ministry-exec'],
+    'q-cong-values': QUESTIONS['cong-values'],
+    'q-cong-service': QUESTIONS['cong-service'],
+    'q-comm-needs': QUESTIONS['comm-needs'],
+    'q-comm-perception': QUESTIONS['comm-perception']
+  };
+  Object.entries(map).forEach(([containerId, questions]) => {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    questions.forEach((q, i) => {
+      const key = containerId + '-' + i;
+      el.innerHTML += `
+        <div>
+          <label class="block text-xs font-medium text-stone-500 mb-1">${i+1}. ${q}</label>
+          <textarea rows="2" id="${key}" class="w-full border border-stone-200 rounded-lg p-2 text-sm focus:ring-2 focus:ring-amber-300 outline-none" oninput="saveField('${key}', this.value); renderThemes();" placeholder="Your response..."></textarea>
+        </div>`;
+    });
+  });
+}
+
+// ===================== STORAGE =====================
+function saveField(key, val) {
+  const data = getAll();
+  data[key] = val;
+  localStorage.setItem('cvmb', JSON.stringify(data));
+}
+
+function getAll() {
+  try { return JSON.parse(localStorage.getItem('cvmb') || '{}'); } catch { return {}; }
+}
+
+function loadAll() {
+  const data = getAll();
+  Object.keys(QUESTIONS).forEach(section => {
+    const prefix = section.replace('-','') === 'seniorvision' ? 'q-senior-vision'
+      : section.replace('-','') === 'seniormission' ? 'q-senior-mission'
+      : section.replace('-','') === 'ministryalign' ? 'q-ministry-align'
+      : section.replace('-','') === 'ministryexec' ? 'q-ministry-exec'
+      : section.replace('-','') === 'congvalues' ? 'q-cong-values'
+      : section.replace('-','') === 'congservice' ? 'q-cong-service'
+      : section.replace('-','') === 'commneeds' ? 'q-comm-needs'
+      : 'q-comm-perception';
+    QUESTIONS[section].forEach((_, i) => {
+      const key = prefix + '-' + i;
+      const el = document.getElementById(key);
+      if (el && data[key]) el.value = data[key];
+    });
+  });
+  ['mission-draft','vision-draft'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && data[id] !== undefined) el.value = data[id];
+  });
+  updateChecks();
+}
+
+// ===================== NAVIGATION =====================
+function showPhase(n) {
+  document.querySelectorAll('.phase-section').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('tab-active'));
+  document.getElementById('phase-' + n).classList.remove('hidden');
+  document.getElementById('tab-' + n).classList.add('tab-active');
+  if (n === 2) renderThemes();
+}
+
+function showGroup(name) {
+  document.querySelectorAll('.group-section').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.gtab').forEach(el => {
+    el.classList.remove('bg-amber-700','text-white');
+    el.classList.add('bg-stone-200','text-stone-700');
+  });
+  document.getElementById('group-' + name).classList.remove('hidden');
+  const btn = document.getElementById('gtab-' + name);
+  btn.classList.add('bg-amber-700','text-white');
+  btn.classList.remove('bg-stone-200','text-stone-700');
+}
+
+// ===================== THEMES SUMMARY =====================
+function renderThemes() {
+  const data = getAll();
+  const sectionLabels = {
+    'q-senior-vision': {label: 'Senior Leadership — Vision', questions: QUESTIONS['senior-vision']},
+    'q-senior-mission': {label: 'Senior Leadership — Mission', questions: QUESTIONS['senior-mission']},
+    'q-ministry-align': {label: 'Ministry Leaders — Alignment', questions: QUESTIONS['ministry-align']},
+    'q-ministry-exec': {label: 'Ministry Leaders — Execution', questions: QUESTIONS['ministry-exec']},
+    'q-cong-values': {label: 'Congregation — Values & Hopes', questions: QUESTIONS['cong-values']},
+    'q-cong-service': {label: 'Congregation — Service', questions: QUESTIONS['cong-service']},
+    'q-comm-needs': {label: 'Community — Local Needs', questions: QUESTIONS['comm-needs']},
+    'q-comm-perception': {label: 'Community — Perception', questions: QUESTIONS['comm-perception']}
+  };
+  const container = document.getElementById('themes-summary');
+  if (!container) return;
+  let html = '';
+  let hasAny = false;
+  Object.entries(sectionLabels).forEach(([prefix, {label, questions}]) => {
+    const answers = questions.map((q, i) => ({q, a: data[prefix + '-' + i] || ''})).filter(x => x.a.trim());
+    if (!answers.length) return;
+    hasAny = true;
+    html += `<div class="mb-4"><h4 class="font-semibold text-stone-700 text-xs uppercase tracking-wide mb-2">${label}</h4>`;
+    answers.forEach(({q, a}) => {
+      html += `<div class="mb-2"><p class="text-xs text-stone-400 italic">${q}</p><p class="text-stone-700 bg-stone-50 rounded-lg p-2 text-xs mt-0.5">${escHtml(a)}</p></div>`;
+    });
+    html += '</div>';
+  });
+  container.innerHTML = hasAny ? html : '<p class="text-stone-400 italic text-xs">Complete Phase 1 questionnaires to see themes here.</p>';
+}
+
+// ===================== CLARITY CHECKS =====================
+function updateChecks() {
+  const m = document.getElementById('mission-draft');
+  const v = document.getElementById('vision-draft');
+  if (!m || !v) return;
+  const mText = m.value.trim();
+  const vText = v.value.trim();
+  const mWords = mText ? mText.split(/\s+/).length : 0;
+  const vWords = vText ? vText.split(/\s+/).length : 0;
+  document.getElementById('mission-count').textContent = mText.length;
+  document.getElementById('vision-count').textContent = vText.length;
+  document.getElementById('mission-words').textContent = mWords;
+  document.getElementById('vision-words').textContent = vWords;
+  setCheck('check-memorable', mWords > 0 && mWords <= 20);
+  setCheck('check-actionable', /^(we |go |make |love |reach |serve |glorify|build|walk)/i.test(mText));
+  setCheck('check-under30', vWords > 0 && vWords <= 30);
+  setCheck('check-both', mText.length > 0 && vText.length > 0);
+  const data = getAll();
+  data['mission-draft'] = mText;
+  data['vision-draft'] = vText;
+  localStorage.setItem('cvmb', JSON.stringify(data));
+}
+
+function setCheck(id, pass) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle('checklist-pass', pass);
+  el.classList.toggle('checklist-fail', !pass);
+  el.querySelector('span').textContent = pass ? '✓' : '○';
+}
+
+// ===================== SHARE LINK =====================
+function copyShareLink() {
+  const data = getAll();
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const url = location.origin + location.pathname + '?d=' + encoded;
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById('share-btn');
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('bg-green-700');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('bg-green-700'); }, 2000);
+  }).catch(() => {
+    prompt('Copy this link:', url);
+  });
+}
+
+function loadFromURL() {
+  const params = new URLSearchParams(location.search);
+  const d = params.get('d');
+  if (!d) return false;
+  try {
+    const data = JSON.parse(decodeURIComponent(escape(atob(d))));
+    localStorage.setItem('cvmb', JSON.stringify(data));
+    history.replaceState(null, '', location.pathname);
+    return true;
+  } catch { return false; }
+}
+
+// ===================== UTIL =====================
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
